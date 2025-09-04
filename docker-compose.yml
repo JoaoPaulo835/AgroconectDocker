@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app  # ✅ IMPORTANTE: Mapeia o código fonte
+    ports:
+      - "8000:8000"  # ✅ Expose para acesso externo
+    environment:
+      - DOCKERIZED=true
+      - DATABASE_URL=postgresql://agroconect:password@db:5432/agroconect
+      - DEBUG=True  # ✅ True para desenvolvimento
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=agroconect
+      - POSTGRES_USER=agroconect
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5433:5432"  # ✅ Para acessar o banco externo para interno localmente
+
+volumes:
+  postgres_data:

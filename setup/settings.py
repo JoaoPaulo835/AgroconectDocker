@@ -164,3 +164,40 @@ PAYPAL_TEST = True
 
 PAYPAL_RECEIVER_EMAIL = 'agroconect@business.com'  # Business Sandbox Account
 PAYPAL_BUSINESS_NAME = "AgroConect"
+
+# -----------------SE TIVER ERROS É A PARTIR DAQUIIIIIIII!!!!!!!!---------------------------------------------------------------------
+# ⭐⭐ ADICIONE ESTE BLOCO NO FINAL ⭐⭐
+# Docker/Production settings
+import os
+
+# Configuração para ambiente Docker
+if os.environ.get('DOCKERIZED', False):
+    DEBUG = False
+    ALLOWED_HOSTS = ['*']
+    
+    # Database PostgreSQL para produção
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ.get('POSTGRES_DB', 'agroconect'),
+            'USER': os.environ.get('POSTGRES_USER', 'agroconect'),
+            'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'password'),
+            'HOST': os.environ.get('DATABASE_HOST', 'db'),
+            'PORT': os.environ.get('DATABASE_PORT', '5432'),
+        }
+    }
+    
+    # Static files em produção
+    STATIC_ROOT = '/app/staticfiles'
+    MEDIA_ROOT = '/app/media'
+    
+    # Configurações de email para produção
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = 'smtp.gmail.com'
+    EMAIL_PORT = 587
+    EMAIL_USE_TLS = True
+    EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+    EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+    
+    # Security settings
+    CSRF_TRUSTED_ORIGINS = ['http://localhost', 'https://localhost']
